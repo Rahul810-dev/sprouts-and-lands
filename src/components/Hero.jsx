@@ -71,8 +71,7 @@ export default function Hero() {
           </p>
           <div className="hero__cta">
             <a href="#booking" className="sl-btn sl-btn--primary">Pre-book Free</a>
-            {/* No official trailer supplied: Watch Trailer leads to the gameplay gallery. */}
-            <a href="#gallery" className="sl-btn sl-btn--secondary">Watch Trailer</a>
+            <a href="#gallery" className="sl-btn sl-btn--secondary">See Gameplay</a>
           </div>
         </div>
       </div>
