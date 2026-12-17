@@ -1,10 +1,10 @@
 /* ============ GLOBAL DESIGN FOUNDATION (Member 1) ============
    Shared tokens + reusable `sl-` classes. Teammates may use them. */
 
-/* Fonts: uses locally installed copies if present; add @font-face with the
-   official files from the asset folder when their real paths are known. */
-@font-face { font-family: 'SL Pixel'; src: local('Minecraft'), local('Minecraft Regular'), local('Minecrafter'); font-display: swap; }
-@font-face { font-family: 'SL Body'; src: local('SM Serif Text'), local('DM Serif Text'); font-display: swap; }
+/* Official typefaces supplied with the game assets. */
+@font-face { font-family: 'SL Pixel'; src: url('/artwork/fonts/minecraft.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'SL Body'; src: url('/artwork/fonts/dm-serif-text.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'SL Body'; src: url('/artwork/fonts/dm-serif-text-italic.ttf') format('truetype'); font-style: italic; font-display: swap; }
 
 :root {
   --sl-green-900: #1f3d2b;

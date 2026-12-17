@@ -1,16 +1,34 @@
-# React + Vite
+# Sprouts and Lands
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive promotional website for the fictional cozy pixel-art adventure. It uses the supplied characters, promotional artwork, environments, gameplay screens and typefaces.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install Node.js 20.19+ or 22.12+.
+2. Run `npm ci`.
+3. Run `npm run dev` and open the local URL Vite prints.
 
-## React Compiler
+Use `npm run lint` for linting and `npm run build` for the production build.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the Oxlint configuration
+- React 19
+- Vite
+- CSS
+- Browser local storage for simulated pre-booking records
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Website sections
+
+- Landing page and game introduction
+- Interactive character selection and pose showcase
+- Four game features
+- Four selectable environments
+- Gameplay screenshot gallery with keyboard-accessible lightbox controls
+- Simulated pre-booking and booking lookup
+- Release information and footer navigation
+
+Pre-booking is frontend-only. A booking is saved in the current browser’s local storage and can only be retrieved on the same device and browser. The form does not send email or payment information.
+
+## Hosting
+
+Hosted website: not deployed yet.

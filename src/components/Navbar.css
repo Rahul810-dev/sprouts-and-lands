@@ -62,7 +62,7 @@
   .nav__links { display: none; }
   .nav__burger { display: inline-flex; }
   .nav__menu { display: flex; }
-  .nav--open .nav__menu { max-height: 360px; padding: 0.5rem 1.25rem 1.25rem; border-top: 3px solid var(--sl-border); }
+  .nav--open .nav__menu { max-height: 430px; padding: 0.5rem 1.25rem 1.25rem; border-top: 3px solid var(--sl-border); }
   .nav__logo img { height: 42px; }
 }
 

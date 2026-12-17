@@ -5,6 +5,7 @@ import './Footer.css'
 const LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Companions', href: '#companions' },
+  { label: 'Features', href: '#features' },
   { label: 'World', href: '#world' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Pre-book Free', href: '#booking' },
