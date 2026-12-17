@@ -1,0 +1,3 @@
+/* App-level layout only. Section styling lives in each component's CSS. */
+.app { min-height: 100vh; overflow-x: clip; }
+.app-slot { min-height: 4px; }

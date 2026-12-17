@@ -1,0 +1,142 @@
+
+.hero {
+  position: relative;
+  min-height: 680px;
+  padding: calc(var(--sl-nav-h) + 3rem) 0 4rem;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--sl-green-100);
+}
+
+.hero__art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.hero__scene,
+.hero__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 680px;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.hero__fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 248, 231, 0.92) 0%,
+    rgba(255, 248, 231, 0.78) 42%,
+    rgba(255, 248, 231, 0.12) 100%
+  );
+}
+
+.hero__inner {
+  display: flex;
+  align-items: center;
+}
+
+.hero__panel {
+  width: min(100%, 590px);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: rgba(255, 248, 231, 0.94);
+  box-shadow: var(--sl-shadow-lg);
+  backdrop-filter: blur(3px);
+  text-align: center;
+}
+
+.hero__logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.hero__title {
+  margin: 0 0 1.2rem;
+  color: var(--sl-green-900);
+  font-family: var(--sl-font-heading);
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  line-height: 1.45;
+  text-shadow: 2px 2px 0 var(--sl-green-300);
+}
+
+.hero__text {
+  max-width: 470px;
+  margin: 0 auto;
+  color: var(--sl-text-soft);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.8;
+}
+
+.hero__cta {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.hero__deco {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero__deco--1 {
+  width: 42px;
+  top: 18%;
+  right: 12%;
+  color: var(--sl-green-600);
+}
+
+.hero__deco--2 {
+  width: 36px;
+  right: 5%;
+  bottom: 18%;
+  color: var(--sl-pink);
+}
+
+.hero__deco--3 {
+  width: 32px;
+  left: 5%;
+  bottom: 12%;
+  color: var(--sl-green-600);
+}
+
+@media (max-width: 700px) {
+  .hero {
+    min-height: 650px;
+    padding-top: calc(var(--sl-nav-h) + 2rem);
+    padding-bottom: 3rem;
+  }
+
+  .hero__scene,
+  .hero__img {
+    min-height: 650px;
+  }
+
+  .hero__fade {
+    background: rgba(255, 248, 231, 0.72);
+  }
+
+  .hero__panel {
+    margin-inline: auto;
+    padding: 1.5rem 1.1rem;
+  }
+
+  .hero__cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__deco {
+    display: none;
+  }
+}

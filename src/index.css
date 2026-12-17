@@ -1,111 +1,127 @@
+/* ============ GLOBAL DESIGN FOUNDATION (Member 1) ============
+   Shared tokens + reusable `sl-` classes. Teammates may use them. */
+
+/* Fonts: uses locally installed copies if present; add @font-face with the
+   official files from the asset folder when their real paths are known. */
+@font-face { font-family: 'SL Pixel'; src: local('Minecraft'), local('Minecraft Regular'), local('Minecrafter'); font-display: swap; }
+@font-face { font-family: 'SL Body'; src: local('SM Serif Text'), local('DM Serif Text'); font-display: swap; }
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --sl-green-900: #1f3d2b;
+  --sl-green-800: #2d5a3d;   /* primary forest green */
+  --sl-green-600: #4f8a52;   /* secondary green */
+  --sl-green-300: #a8d5a2;   /* light / pastel green */
+  --sl-green-100: #e3f1dc;
+  --sl-cream: #fff8e7;
+  --sl-parchment: #f6ead0;
+  --sl-yellow: #f7d774;
+  --sl-pink: #f4b6c2;
+  --sl-sky: #bfe3f2;
+  --sl-text: #2b3a2c;
+  --sl-text-soft: #5a6b57;
+  --sl-border: #c9b684;
+  --sl-border-green: #3f6f4a;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --sl-radius: 18px;
+  --sl-radius-sm: 10px;
+  --sl-shadow: 0 6px 18px rgba(45, 90, 61, 0.15);
+  --sl-shadow-lg: 0 12px 30px rgba(45, 90, 61, 0.22);
+  --sl-pixel-shadow: 0 4px 0 var(--sl-green-900);
+  --sl-section-space: clamp(3.5rem, 8vw, 6.5rem);
+  --sl-container: 1200px;
+  --sl-nav-h: 72px;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --sl-font-heading: 'SL Pixel', 'Press Start 2P', 'Courier New', ui-monospace, monospace;
+  --sl-font-body: 'SL Body', 'DM Serif Text', Georgia, 'Times New Roman', serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
+  font-family: var(--sl-font-body);
+  color: var(--sl-text);
+  background: var(--sl-cream);
+  line-height: 1.6;
+  overflow-x: hidden;
 }
+img, svg { max-width: 100%; }
+[id] { scroll-margin-top: calc(var(--sl-nav-h) - 4px); }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
+/* ---------- reusable classes ---------- */
+.sl-container { width: min(100% - 2rem, var(--sl-container)); margin-inline: auto; }
+.sl-section { padding-block: var(--sl-section-space); position: relative; }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
+.sl-heading {
+  font-family: var(--sl-font-heading);
+  color: var(--sl-green-800);
+  font-size: clamp(1.4rem, 3.4vw, 2.3rem);
+  line-height: 1.25;
   margin: 0;
+  letter-spacing: 0.02em;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+/* decorative title panel (green plank with pixel notches) */
+.sl-title-panel {
+  display: inline-block;
+  position: relative;
+  padding: 0.7rem 2rem;
+  font-family: var(--sl-font-heading);
+  font-size: clamp(1.1rem, 2.8vw, 1.8rem);
+  color: var(--sl-cream);
+  background: var(--sl-green-800);
+  border: 3px solid var(--sl-green-900);
+  border-radius: 12px;
+  box-shadow: var(--sl-pixel-shadow), inset 0 0 0 3px rgba(255, 248, 231, 0.18);
+  text-shadow: 2px 2px 0 var(--sl-green-900);
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.sl-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  max-width: 100%;
+  padding: 0.85rem 1.6rem;
+  font-family: var(--sl-font-heading);
+  font-size: 0.85rem;
+  text-decoration: none; text-align: center;
+  border: 3px solid var(--sl-green-900);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+  box-shadow: var(--sl-pixel-shadow);
+}
+.sl-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--sl-green-900); }
+.sl-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sl-green-900); }
+.sl-btn:focus-visible { outline: 3px solid var(--sl-yellow); outline-offset: 3px; }
+.sl-btn--primary { background: var(--sl-green-600); color: #fff; text-shadow: 1px 1px 0 var(--sl-green-900); }
+.sl-btn--primary:hover { background: #5a9a5d; }
+.sl-btn--secondary { background: var(--sl-cream); color: var(--sl-green-800); }
+.sl-btn--secondary:hover { background: var(--sl-yellow); }
+
+.sl-card {
+  background: var(--sl-parchment);
+  border: 3px solid var(--sl-border);
+  border-radius: var(--sl-radius);
+  box-shadow: var(--sl-shadow);
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.sl-card:hover { transform: translateY(-6px); box-shadow: var(--sl-shadow-lg); }
+
+/* storybook double border with leafy corners */
+.sl-leaf-border {
+  border: 3px solid var(--sl-border-green);
+  outline: 2px dashed var(--sl-green-300);
+  outline-offset: -9px;
+  border-radius: var(--sl-radius);
+}
+
+@keyframes sl-float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-8px) rotate(calc(var(--r, 0deg) + 4deg)); }
+}
+.sl-float { animation: sl-float 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }
