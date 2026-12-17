@@ -1,0 +1,38 @@
+.about { background: var(--sl-cream); overflow: hidden; }
+.about__head { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.4rem; margin-bottom: 3rem; }
+.about__intro { max-width: 680px; margin: 0; font-size: clamp(1rem, 1.7vw, 1.2rem); color: var(--sl-text-soft); }
+
+.about__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.about__card {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 1.1rem 1.1rem 1.6rem; min-height: 340px; overflow: hidden;
+  outline: 2px dashed var(--sl-green-300); outline-offset: -9px;
+}
+.about__art {
+  width: 100%; aspect-ratio: 4 / 3; margin-bottom: 1.1rem;
+  border: 3px solid var(--sl-border-green); border-radius: var(--sl-radius-sm); overflow: hidden;
+  background: var(--sl-green-100);
+}
+.about__art svg, .about__art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.about__art img { image-rendering: pixelated; }
+.about__card:hover .about__art svg, .about__card:hover .about__art img { transform: scale(1.07); }
+
+.about__title { margin: 0 0 0.6rem; font-family: var(--sl-font-heading); font-size: 0.95rem; line-height: 1.4; color: var(--sl-green-800); }
+.about__text { margin: 0; font-size: 1rem; color: var(--sl-text); }
+
+.about__corner { position: absolute; width: 20px; height: 20px; opacity: 0.85; transition: transform 0.3s ease; }
+.about__corner--l { left: 8px; top: 8px; color: var(--sl-green-600); }
+.about__corner--r { right: 8px; top: 8px; color: var(--sl-pink); }
+.about__card:hover .about__corner { transform: rotate(25deg) scale(1.2); }
+
+.about__deco { position: absolute; pointer-events: none; }
+.about__deco--1 { width: 40px; left: 3%; top: 8%; color: var(--sl-green-300); --r: -25deg; }
+.about__deco--2 { width: 34px; right: 5%; top: 14%; color: var(--sl-pink); }
+.about__deco--3 { width: 36px; right: 8%; bottom: 6%; color: var(--sl-green-300); --r: 35deg; }
+
+@media (max-width: 1100px) { .about__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) {
+  .about__grid { grid-template-columns: 1fr; }
+  .about__card { min-height: 0; }
+  .about__deco { display: none; }
+}
